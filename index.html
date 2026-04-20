@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Brigadistas GT</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    width: 500vw;
+    transition: transform 0.6s ease-in-out;
+}
+
+.slide {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+}
+
+/* CARDS */
+.card {
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 850px;
+    width: 90%;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.2);
+}
+
+/* 🔥 FIX IMPORTANTE (TEXTO VISIBLE) */
+#intro .card {
+    color: #0a4d68;
+}
+
+/* FONDOS */
+#intro { 
+    background: linear-gradient(135deg, #0a4d68, #088395);
+}
+
+#registro { background: linear-gradient(135deg, #eef6f9, #d8f1f5); }
+#curso { background: linear-gradient(135deg, #e8f8f5, #d1f2eb); }
+#centros { background: linear-gradient(135deg, #f4f6f6, #eaecee); }
+#contacto { background: linear-gradient(135deg, #eef6f9, #d8f1f5); }
+
+/* NAV */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    text-align: center;
+    background: rgba(255,255,255,0.85);
+    padding: 10px;
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+nav a {
+    margin: 10px;
+    text-decoration: none;
+    color: #0a4d68;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* BOTONES */
+button {
+    background: #088395;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    background: #066a77;
+}
+
+/* LISTAS */
+ul {
+    line-height: 1.8;
+}
+
+/* FORM */
+iframe {
+    width: 100%;
+    height: 450px;
+    border-radius: 10px;
+    border: none;
+}
+
+/* INPUT */
+input {
+    padding: 10px;
+    width: 90%;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<a onclick="goTo(0)">Inicio</a>
+<a onclick="goTo(1)">Registro</a>
+<a onclick="goTo(2)">Curso</a>
+<a onclick="goTo(3)">Centros</a>
+<a onclick="goTo(4)">Contacto</a>
+</nav>
+
+<div class="container" id="slider">
+
+<!-- INTRO -->
+<div class="slide" id="intro">
+<div class="card">
+<h2>🚑 Brigadistas GT</h2>
+
+<h3>¿Qué es un brigadista?</h3>
+<p>Un brigadista es una persona capacitada para actuar en emergencias, brindando ayuda inmediata y apoyo a la comunidad.</p>
+
+<h3>Beneficios</h3>
+<ul>
+<li>Salvar vidas</li>
+<li>Actuar en emergencias</li>
+<li>Ayudar a comunidades rurales</li>
+</ul>
+
+<h3>Misión</h3>
+<p>Capacitar jóvenes en primeros auxilios.</p>
+
+<h3>Visión</h3>
+<p>Ser una red de apoyo comunitario en Guatemala.</p>
+
+<h3>Objetivo</h3>
+<p>Formar voluntarios para apoyar centros médicos rurales.</p>
+
+<button onclick="next()">Siguiente</button>
+</div>
+</div>
+
+<!-- REGISTRO -->
+<div class="slide" id="registro">
+<div class="card">
+<h2>Registro</h2>
+
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfqagA8NTnY3vZoOFAsYNR0Yx3gwBzQlA6GpDKCBzuRRDdqjg/viewform?embedded=true"></iframe>
+
+<button onclick="prev()">Atrás</button>
+<button onclick="next()">Siguiente</button>
+</div>
+</div>
+
+<!-- CURSO -->
+<div class="slide" id="curso">
+<div class="card">
+<h2>Curso de Brigadistas</h2>
+
+<h3>Lección 1: Introducción</h3>
+<p>Aprenderás qué hacer en una emergencia.</p>
+<button>Completar</button>
+
+<h3>Lección 2: Primeros Auxilios</h3>
+<p>Cómo atender heridas básicas.</p>
+
+<h3>Actividad</h3>
+<p>Sube un documento explicando qué harías en una emergencia.</p>
+<input type="file">
+
+<br><br>
+<button onclick="prev()">Atrás</button>
+<button onclick="next()">Siguiente</button>
+</div>
+</div>
+
+<!-- CENTROS -->
+<div class="slide" id="centros">
+<div class="card">
+<h2>Centros Médicos Rurales</h2>
+<ul>
+<li>Centro de Salud Alta Verapaz - Tel: 1234-5678</li>
+<li>Centro Rural Petén - Tel: 8765-4321</li>
+<li>Hospital Comunitario Quiché</li>
+<li>Centro Médico Huehuetenango</li>
+<li>Centro de Salud San Marcos</li>
+</ul>
+
+<h3>Instituciones de Apoyo</h3>
+<ul>
+<li>Cruz Roja Guatemalteca</li>
+<li>Bomberos Voluntarios</li>
+<li>CONRED</li>
+<li>IGSS</li>
+</ul>
+
+<br>
+<button onclick="prev()">Atrás</button>
+<button onclick="next()">Siguiente</button>
+</div>
+</div>
+
+<!-- CONTACTO -->
+<div class="slide" id="contacto">
+<div class="card">
+<h2>Contacto</h2>
+<input type="text" placeholder="Mensaje"><br><br>
+<button>Enviar</button>
+
+<br><br>
+
+<a href="tel:122">
+<button style="background:red;">🚨 Emergencia 122</button>
+</a>
+
+<br><br>
+<button onclick="prev()">Atrás</button>
+</div>
+</div>
+
+</div>
+
+<script>
+let index = 0;
+const slider = document.getElementById("slider");
+
+function updateSlide() {
+    slider.style.transform = "translateX(-" + (index * 100) + "vw)";
+}
+
+function next() {
+    if(index < 4){
+        index++;
+        updateSlide();
+    }
+}
+
+function prev() {
+    if(index > 0){
+        index--;
+        updateSlide();
+    }
+}
+
+function goTo(i){
+    index = i;
+    updateSlide();
+}
+</script>
+
+</body>
+</html>
